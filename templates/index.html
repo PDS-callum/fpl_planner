@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPL Team Planner - Modern Web Interface</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-futbol"></i>
+                <span>FPL Team Planner</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-tab="team-builder">
+                    <i class="fas fa-users"></i>
+                    Team Builder
+                </button>
+                <button class="nav-btn" data-tab="transfer-planner">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transfers
+                </button>
+                <button class="nav-btn" data-tab="analysis">
+                    <i class="fas fa-chart-line"></i>
+                    Analysis
+                </button>
+                <button class="nav-btn" data-tab="team-manager">
+                    <i class="fas fa-folder"></i>
+                    Teams
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Team Builder Tab -->
+        <div id="team-builder" class="tab-content active">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-users"></i> Team Builder</h1>
+                    <p>Build your perfect Fantasy Premier League squad</p>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Player Selection -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-search"></i> Player Selection</h2>
+                        </div>
+                        <div class="card-body">
+                            <!-- Filters -->
+                            <div class="filters">
+                                <div class="filter-group">
+                                    <label>Position:</label>
+                                    <select id="position-filter" class="modern-select">
+                                        <option value="ALL">All Positions</option>
+                                        <option value="GK">Goalkeepers</option>
+                                        <option value="DEF">Defenders</option>
+                                        <option value="MID">Midfielders</option>
+                                        <option value="FWD">Forwards</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>Team:</label>
+                                    <select id="team-filter" class="modern-select">
+                                        <option value="ALL">All Teams</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Player List -->
+                            <div class="player-list">
+                                <div class="table-container">
+                                    <table class="modern-table" id="players-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Team</th>
+                                                <th>Pos</th>
+                                                <th>Cost</th>
+                                                <th>Points</th>
+                                                <th>Form</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="players-tbody">
+                                            <!-- Players will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Team -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-futbol"></i> Current Team</h2>
+                            <div class="team-info">
+                                <span class="budget">Budget: £<span id="current-budget">100.0</span>m</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Team Composition -->
+                            <div class="team-composition">
+                                <div class="position-group">
+                                    <h3><i class="fas fa-shield-alt"></i> Goalkeepers (2)</h3>
+                                    <div class="player-list" id="gk-players" data-position="gk"></div>
+                                </div>
+                                <div class="position-group">
+                                    <h3><i class="fas fa-shield-alt"></i> Defenders (5)</h3>
+                                    <div class="player-list" id="def-players" data-position="def"></div>
+                                </div>
+                                <div class="position-group">
+                                    <h3><i class="fas fa-running"></i> Midfielders (5)</h3>
+                                    <div class="player-list" id="mid-players" data-position="mid"></div>
+                                </div>
+                                <div class="position-group">
+                                    <h3><i class="fas fa-bullseye"></i> Forwards (3)</h3>
+                                    <div class="player-list" id="fwd-players" data-position="fwd"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Drag and Drop Instructions -->
+                            <div class="drag-instructions">
+                                <p><i class="fas fa-info-circle"></i> <strong>Drag & Drop:</strong> Drag players from the list to add them to your team, or drag between positions to reorganize!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transfer Planner Tab -->
+        <div id="transfer-planner" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-exchange-alt"></i> Transfer Planner</h1>
+                    <p>Plan your transfers for upcoming gameweeks</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="coming-soon">Transfer planning interface coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-line"></i> Analysis</h1>
+                    <p>Analyze fixtures, form, and player performance</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="coming-soon">Analysis interface coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Manager Tab -->
+        <div id="team-manager" class="tab-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-folder"></i> Team Manager</h1>
+                    <p>Manage your saved teams</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="coming-soon">Team management interface coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
